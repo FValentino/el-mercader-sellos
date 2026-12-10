@@ -1,0 +1,5 @@
+export enum UserRole {
+  ADMIN = "ADMIN",
+  WORKSHOP_OPERATOR = "WORKSHOP_OPERATOR",
+  ALLY_POINT = "ALLY_POINT",
+}
