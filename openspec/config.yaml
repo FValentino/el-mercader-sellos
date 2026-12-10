@@ -1,0 +1,66 @@
+schema: spec-driven
+
+context: |
+  Project: elmercader-sellos (Sistema de Gestión de Sellos). Client: Oscar Gonzales. Provider: Valentino Farias.
+  Stack: Next.js 16.5.1 (App Router), React 19.3.1, TypeScript 5 (strict), Tailwind CSS 4.3.3, pnpm 11.21.0. ESLint 10 (eslint-config-next). No backend/DB/ORM yet (scaffold).
+  Architecture: Modular monolith, vertical slice by feature. Planned backend/ at repo root (Route Handlers/Server Actions as adapters -> services/use-cases -> repositories). TypeORM (single DataSource singleton) when DB lands.
+  Domain (E0 target): PostgreSQL (Supabase us-east-1) + Supabase Auth (3 roles: ADMIN, WORKSHOP_OPERATOR, ALLY_POINT) + R2 private storage. Orders, stamp design editor, commissions, dispatches. Docs: docs/base-de-datos.md, docs/planificacion-8-semanas.md.
+  Conventions: AGENTS.md is source of truth. English technical artifacts/UI/code; Spanish product docs with .es.md counterpart. No test runner configured yet.
+  Persistence: SDD hybrid (OpenSpec files + Engram). Branching: feature-branch-chain, chained PRs (400-line review budget).
+
+strict_tdd: false
+
+testing:
+  runner:
+    command: ""
+    framework: "none (no test runner configured)"
+  layers:
+    unit:
+      available: false
+      tool: "—"
+    integration:
+      available: false
+      tool: "—"
+    e2e:
+      available: false
+      tool: "—"
+  coverage:
+    available: false
+    command: ""
+  quality:
+    linter:
+      available: true
+      command: "pnpm run lint"
+    type_checker:
+      available: true
+      command: "pnpm exec tsc --noEmit"
+    formatter:
+      available: false
+      command: ""
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - State affected module and cross-module impact
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+    - Respect backend singleton DB/connection pattern (AGENTS.md)
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+    - Respect 400-line review budget per PR slice (chained PRs)
+  apply:
+    - Follow existing code patterns and AGENTS.md conventions
+    - Do not expose ORM entities outside persistence layer; use mappers/DTOs
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: "pnpm run build"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas
